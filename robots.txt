@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /kov-procurement/
+Disallow: /kov-contractor/
+Disallow: /kov-suppliers/
+Disallow: /investidores/
+Disallow: /cozinha-luciana-massinga-3d/
+Disallow: /katembe-ocean-views-topografia/
