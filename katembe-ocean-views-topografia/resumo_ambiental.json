@@ -1,9 +1,9 @@
 {
  "categoria_provavel": "A",
  "razoes": [
-  "zona costeira de dunas, a 186 m da água",
+  "zona costeira de dunas, a 188 m da água",
   "há zonas húmidas ou mangal no terreno ou a menos de 1 km",
-  "27 espécies ameaçadas registadas num raio de cerca de 5 km"
+  "25 espécies ameaçadas registadas num raio de cerca de 5 km"
  ],
  "areas_protegidas": [
   {
@@ -17,7 +17,7 @@
    "area_km2": 5.7144142,
    "inside": false,
    "share": 0.0,
-   "dist_m": 14856.308530006
+   "dist_m": 14840.215106775098
   },
   {
    "name": "Maputo",
@@ -30,7 +30,7 @@
    "area_km2": 5731.74702206,
    "inside": false,
    "share": 0.0,
-   "dist_m": 20799.091589864143
+   "dist_m": 20820.202187537754
   },
   {
    "name": "iSimangaliso Wetland Park – Maputo National Park",
@@ -43,7 +43,7 @@
    "area_km2": 3977.09990037,
    "inside": false,
    "share": 0.0,
-   "dist_m": 21997.146940037357
+   "dist_m": 22018.279976721376
   },
   {
    "name": "Ponta do Ouro",
@@ -56,7 +56,7 @@
    "area_km2": 698.20172219,
    "inside": false,
    "share": 0.0,
-   "dist_m": 22362.335009141694
+   "dist_m": 22383.406817498642
   },
   {
    "name": "Maputo",
@@ -69,26 +69,26 @@
    "area_km2": 1039.69592683,
    "inside": false,
    "share": 0.0,
-   "dist_m": 23905.67981847095
+   "dist_m": 23926.665446304803
   }
  ],
  "habitats_terreno": [
   [
    "Grassland",
-   44.21052631578947
+   43.43434343434344
   ],
   [
    "Built up",
-   29.47368421052631
+   40.4040404040404
   ],
   [
    "Trees",
-   26.31578947368421
+   16.161616161616163
   ]
  ],
  "sensibilidade_pct": {
-  "Baixa": 78.94736842105263,
-  "Média": 21.052631578947366,
+  "Baixa": 83.83838383838383,
+  "Média": 16.161616161616163,
   "Alta": 0.0
  },
  "riscos": [
@@ -129,24 +129,6 @@
   ]
  ],
  "especies_ameacadas": [
-  {
-   "cat": "CR",
-   "name": "Cedrela odorata",
-   "vern": "Cedar, Cigar-box wood, Spanish cedar, West Indian cedar",
-   "class": "Magnoliopsida",
-   "kingdom": "Plantae",
-   "n": 3,
-   "key": 3190511
-  },
-  {
-   "cat": "CR",
-   "name": "Hibiscus rosa-sinensis",
-   "vern": "Chinese Hibiscus",
-   "class": "Magnoliopsida",
-   "kingdom": "Plantae",
-   "n": 2,
-   "key": 3152559
-  },
   {
    "cat": "CR",
    "name": "Emicocarpus fissifolius",
@@ -203,15 +185,6 @@
   },
   {
    "cat": "EN",
-   "name": "Dillenia philippinensis",
-   "vern": "Philippine dillenia",
-   "class": "Magnoliopsida",
-   "kingdom": "Plantae",
-   "n": 1,
-   "key": 5383895
-  },
-  {
-   "cat": "EN",
    "name": "Solanum litoraneum",
    "vern": "",
    "class": "Magnoliopsida",
@@ -257,6 +230,15 @@
   },
   {
    "cat": "VU",
+   "name": "Cedrela odorata",
+   "vern": "Cedar, Cigar-box wood, Spanish cedar, West Indian cedar",
+   "class": "Magnoliopsida",
+   "kingdom": "Plantae",
+   "n": 3,
+   "key": 3190511
+  },
+  {
+   "cat": "VU",
    "name": "Oreochromis mossambicus",
    "vern": "Mozambique tilapia",
    "class": "",
@@ -284,12 +266,12 @@
   },
   {
    "cat": "VU",
-   "name": "Epinephelus marginatus",
-   "vern": "Dusky grouper, Dusky Perch",
+   "name": "Trachyrhamphus bicoarctatus",
+   "vern": "Double-ended pipefish",
    "class": "",
    "kingdom": "Animalia",
    "n": 1,
-   "key": 2388507
+   "key": 2333029
   },
   {
    "cat": "VU",
@@ -356,30 +338,21 @@
   },
   {
    "cat": "VU",
+   "name": "Jacaranda mimosifolia",
+   "vern": "Black Poui",
+   "class": "Magnoliopsida",
+   "kingdom": "Plantae",
+   "n": 1,
+   "key": 3172499
+  },
+  {
+   "cat": "VU",
    "name": "Hippocampus kuda",
    "vern": "Spotted seahorse",
    "class": "",
    "kingdom": "Animalia",
    "n": 1,
    "key": 5201037
-  },
-  {
-   "cat": "VU",
-   "name": "Aphanamixis polystachya",
-   "vern": "Pithraj Tree",
-   "class": "Magnoliopsida",
-   "kingdom": "Plantae",
-   "n": 1,
-   "key": 5597304
-  },
-  {
-   "cat": "NT",
-   "name": "Psydrax fragrantissimus",
-   "vern": "Tonga Quar",
-   "class": "Magnoliopsida",
-   "kingdom": "Plantae",
-   "n": 5,
-   "key": 2893084
   },
   {
    "cat": "NT",
@@ -398,15 +371,6 @@
    "kingdom": "Plantae",
    "n": 4,
    "key": 2683828
-  },
-  {
-   "cat": "NT",
-   "name": "Conus nielsenae",
-   "vern": "",
-   "class": "Gastropoda",
-   "kingdom": "Animalia",
-   "n": 3,
-   "key": 5795664
   },
   {
    "cat": "NT",
@@ -518,21 +482,12 @@
   },
   {
    "cat": "NT",
-   "name": "Baphia kirkii",
-   "vern": "",
+   "name": "Dillenia philippinensis",
+   "vern": "Philippine dillenia",
    "class": "Magnoliopsida",
    "kingdom": "Plantae",
    "n": 1,
-   "key": 5352571
-  },
-  {
-   "cat": "NT",
-   "name": "Pristimera delagoensis",
-   "vern": "",
-   "class": "Magnoliopsida",
-   "kingdom": "Plantae",
-   "n": 1,
-   "key": 8319485
+   "key": 5383895
   }
  ],
  "clima": {
