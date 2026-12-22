@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/core.css"><link rel="stylesheet" href="vendor/markers.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.js","@photo-sphere-viewer/core":"./vendor/core.js"}}</script>
+<title>Unit 03 360 tour, Katembe Ocean Views</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#8d9c89;--deep:#33423a;--cream:#f6f1e7;--line:#ddd4c3;--ink:#2b322d;--soft:#6a7269;--r:20px}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--sage);color:var(--ink);font:400 15px/1.5 Poppins,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#view{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
+body.pano #view{opacity:1;pointer-events:auto}body.pano #stage{opacity:0;pointer-events:none;transition:opacity .6s}
+.psv-container{background:var(--sage)!important}.psv-loader-container,.psv-overlay{display:none!important}
+.door{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transform:translateY(-22px)}
+.door i{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 14px #0006;display:grid;place-items:center;transition:transform .2s}
+.door i:before{content:"";width:14px;height:20px;border:2.5px solid var(--deep);border-radius:2px;box-sizing:border-box;background:linear-gradient(90deg,transparent 62%,var(--deep) 62% 74%,transparent 74%) 0 55%/100% 3px no-repeat}
+.door span{background:var(--cream);color:var(--ink);font:500 13px Poppins,sans-serif;padding:3px 11px;border-radius:99px;box-shadow:0 2px 8px #0003;white-space:nowrap}
+.door:hover i{transform:scale(1.15)}
+#zoom{position:fixed;right:24px;bottom:24px;z-index:5;display:flex;flex-direction:column;border-radius:99px;overflow:hidden}
+#zoom button{width:44px;height:44px;font-size:22px;line-height:1}#zoom button:hover{background:var(--deep);color:var(--cream)}
+#stage.drag{cursor:grabbing}#stage.still{cursor:default}
+.scene{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;opacity:0;transition:opacity .7s ease}
+.scene.on{opacity:1}
+.scene.go{transition:opacity .7s ease,transform .8s cubic-bezier(.5,0,.3,1)}
+.scene img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.scene.plan img{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:2}
+.dot i{width:22px;height:22px;border-radius:50%;background:var(--deep);border:3px solid var(--cream);box-shadow:0 2px 10px #0006;transition:transform .2s}
+.dot i:after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid #fff;animation:p 2.6s infinite;pointer-events:none}
+@keyframes p{0%{transform:scale(.7);opacity:.9}70%,100%{transform:scale(1.45);opacity:0}}
+.dot span{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--cream);color:var(--ink);font-size:13px;font-weight:500;padding:3px 11px;border-radius:99px;box-shadow:0 2px 8px #0003}
+.dot:hover i{transform:scale(1.25)}
+.card{background:var(--cream);border-radius:var(--r);box-shadow:0 10px 34px #0003}
+#brand{position:fixed;left:24px;top:24px;padding:14px 20px;z-index:5;max-width:min(300px,56vw)}
+#brand b{display:block;font-weight:600;line-height:1.25;font-size:17px}
+#brand small{color:var(--soft);font-size:13px}
+#actions{position:fixed;right:24px;top:24px;z-index:6;display:flex;gap:10px}
+.btn{background:var(--cream);border-radius:99px;padding:0 20px;min-height:44px;font-weight:500;font-size:14px;box-shadow:0 6px 20px #0003;transition:background .2s,color .2s}
+.btn:hover,.btn.dark{background:var(--deep);color:var(--cream)}
+#rooms{position:fixed;right:24px;top:84px;z-index:5;width:232px;padding:16px 10px;max-height:calc(100dvh - 180px);overflow:auto}
+#rooms h2{font-size:13px;font-weight:600;padding:0 12px 6px;color:var(--soft)}
+#rooms button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:0 12px;min-height:40px;border-radius:12px;font-size:14px}
+#rooms button:before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--deep);flex:none}
+#rooms button:hover{background:#ebe3d4}
+#rooms button[aria-current=true]{background:var(--deep);color:var(--cream)}
+#rooms button[aria-current=true]:before{background:var(--cream);border-color:var(--cream)}
+#nav{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px}
+#nav button{width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1}
+#nav button:hover{background:var(--deep);color:var(--cream)}
+#nav div{min-width:190px;text-align:center;line-height:1.25;font-weight:500}
+#nav small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+#mini{position:fixed;left:24px;bottom:24px;z-index:5;width:172px;padding:8px}
+#mini div{position:relative;aspect-ratio:.72;border-radius:14px;overflow:hidden;background:var(--sage)}
+#mini img{position:absolute;height:100%;left:50%;transform:translateX(-50%)}
+#mini button{position:absolute;width:24px;height:24px;margin:-12px;display:grid;place-items:center}
+#mini button:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--cream);border:2px solid var(--deep)}
+#cone{position:absolute;width:64px;height:64px;margin:-32px;pointer-events:none;background:conic-gradient(from -38deg,#33423acc 0 76deg,transparent 76deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+#mini button[aria-current=true]:after{width:16px;height:16px;background:var(--deep);border-color:var(--cream)}
+#facts{position:fixed;left:24px;bottom:24px;z-index:5;padding:18px 22px;width:270px}
+#sides{display:flex;gap:4px;padding:4px;margin-bottom:14px;border-radius:99px;background:#e8dfcf}#sides button{flex:1;min-height:40px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}#sides button[aria-current=true]{background:var(--deep);color:var(--cream)}
+#facts dl{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px}
+#facts dt{color:var(--soft)}#facts dd{font-weight:500;text-align:right}
+#facts .btn{margin-top:14px;width:100%;box-shadow:none}
+#gal{position:fixed;inset:0;z-index:20;background:var(--cream);overflow:auto;padding:24px}
+#gal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+#gal h2{font-size:26px;font-weight:600}
+#gal .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+#gal figure button{display:block;width:100%;border-radius:16px;overflow:hidden}
+#gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+#gal figcaption{padding:8px 4px;font-weight:500;font-size:14px}
+#hint{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:4;color:#fff;background:#2b322dcc;padding:6px 16px;border-radius:99px;font-size:13px;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+#bRooms{display:none}
+@media(max-width:760px){
+ #brand{left:12px;top:66px;padding:8px 14px;max-width:calc(100vw - 24px)}#brand b{font-size:14px}#brand small{font-size:12px}
+ #actions{right:12px;top:12px;gap:6px}.btn{padding:0 14px;font-size:13px}
+ .door i{width:40px;height:40px}.door span{font-size:12px}
+ #bRooms{display:block}
+ #rooms{display:none;right:12px;left:12px;width:auto;top:auto;bottom:84px;max-height:60dvh}
+ #rooms.open{display:block}
+ #mini{display:none}#nav{bottom:16px;width:calc(100vw - 24px);justify-content:space-between}
+ #facts{left:12px;right:12px;bottom:16px;width:auto;padding:14px 18px}
+ #facts dl{grid-template-columns:1fr auto 1fr auto;gap:2px 10px;font-size:13px}
+ .plan .dot span{font-size:11px;padding:2px 8px;top:33px}
+ #hint{bottom:88px}
+ #zoom{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="view" aria-label="360 room view"></div>
+<main id="stage" aria-label="Walkthrough view"></main>
+<div id="zoom" class="card"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
+<div id="brand" class="card"><b>Katembe Ocean Views</b><small id="where"></small></div>
+<div id="actions">
+ <button class="btn" id="bRooms" aria-expanded="false">Rooms</button>
+ <button class="btn" id="bGal">Gallery</button>
+ <button class="btn dark" id="bBack"></button>
+</div>
+<nav id="rooms" class="card" aria-label="Rooms"><h2>Rooms</h2></nav>
+<div id="facts" class="card"><div id="sides"><button data-k="building">Front, ocean</button><button data-k="rear">Back, Maputo</button></div><dl></dl><button class="btn dark" id="bGo"></button></div>
+<div id="mini" class="card"><div><img src="img/roof-s.jpg" alt=""><i id="cone"></i></div></div>
+<div id="nav" class="card"><button id="prev" aria-label="Previous room">&#8592;</button><div aria-live="polite"><span id="name"></span><small id="count"></small></div><button id="next" aria-label="Next room">&#8594;</button></div>
+<div id="hint">Drag to look around</div>
+<section id="gal" hidden aria-label="Gallery"><header><h2>Gallery</h2><button class="btn dark" id="bClose">Close</button></header><div class="g"></div></section>
+<script src="scenes.js?v=5"></script>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage'),S=SCENES,rooms=Object.keys(S).filter(k=>S[k].room);
+let cur=null,el=null,pos={x:0,y:0,s:1,minX:0,minY:0,w:0,h:0},busy=false;
+const R=4/3,VER='?v=5',small=()=>innerWidth<=760;
+function fit(k){                                   // cover for rooms, whole flat for the roof-off view
+  const W=innerWidth,H=innerHeight,c=S[k];let w,h,x,y;
+  if(c.box){const [x0,x1]=c.box,t=small()?128:16,b=small()?170:16,ah=H-t-b;
+    h=Math.min(ah,W*.96/((x1-x0)*R));w=h*R;x=W/2-w*(x0+x1)/2;y=t+(ah-h)/2;
+    return{x,y,w,h,free:false}}
+  const z=c.zoom||1.06,q=c.r||R;w=Math.max(W,H*q)*z;h=w/q;const f=small()&&c.atS||c.at||[.5,.5];
+  x=Math.min(0,Math.max(W-w,W/2-w*f[0]));y=Math.min(0,Math.max(H-h,H/2-h*f[1]));
+  return{x,y,w,h,free:true}}
+function place(e,p){e.style.width=p.w+'px';e.style.height=p.h+'px';e.style.transform=`translate(${p.x}px,${p.y}px)`;
+  if(p.free)e.querySelectorAll('.dot').forEach(b=>{                     // keep dots clear of the panels
+    let x=p.x+p.w*b.dataset.x/100,y=Math.min(innerHeight-(small()?150:120),Math.max(small()?150:100,p.y+p.h*b.dataset.y/100));
+    x=Math.min(innerWidth-(small()?56:70),Math.max(small()?56:70,x));if(!small()){if(x<250&&y>innerHeight-330)y=innerHeight-330;if(x>innerWidth-330&&y<590)y=Math.min(590,innerHeight-120)}
+    b.style.left=x-p.x+'px';b.style.top=y-p.y+'px';
+    const sp=b.lastChild,hw=sp.offsetWidth/2,m=8;sp.style.transform=`translateX(calc(-50% + ${Math.max(0,m+hw-x)-Math.max(0,x+hw+m-innerWidth)}px))`})}
+function make(k){const c=S[k],e=document.createElement('div');e.className='scene'+(c.box?' plan':'');
+  const i=new Image;i.src='img/'+c.img+VER;i.alt=c.alt;i.draggable=false;e.append(i);
+  for(const [to,x,y,label,up] of c.links||[]){const b=document.createElement('button');b.className='dot';b.dataset.x=x;b.dataset.y=y;b.style.left=x+'%';b.style.top=y+'%';
+    b.innerHTML='<i></i><span></span>';b.lastChild.textContent=label||S[to].name;if(up)b.lastChild.style.top='-30px';b.onclick=()=>go(to,[x,y]);e.append(b)}
+  return e}
+let V=null,MK=null,boot=null;const rad=d=>d*Math.PI/180;
+const doors=k=>S[k].links.map(([to,y,p],i)=>({id:'d'+i,position:{yaw:rad(y),pitch:p},html:`<div class="door"><i></i><span>${S[to].name}</span></div>`,anchor:'center center',data:{to}}));
+function cone(yaw){const c=$('#cone');if(c&&S[cur]&&S[cur].pano)c.style.transform=`rotate(${S[cur].bear+yaw*180/Math.PI}deg)`}
+function viewer(k){return boot||(boot=(async()=>{                 // built early and hidden, so the first door opens at once
+  const [{Viewer},{MarkersPlugin}]=await Promise.all([import('@photo-sphere-viewer/core'),import('./vendor/markers.js')]);const c=S[k];
+  V=new Viewer({container:'view',panorama:'pano/'+c.pano+VER,defaultYaw:rad(c.yaw),navbar:false,defaultZoomLvl:10,minFov:28,maxFov:95,touchmoveTwoFingers:false,mousewheelCtrlKey:false,loadingTxt:'',plugins:[[MarkersPlugin,{}]]});
+  MK=V.getPlugin(MarkersPlugin);MK.addEventListener('select-marker',e=>go(e.marker.data.to));
+  V.addEventListener('position-updated',e=>cone(e.position.yaw));
+  $('#view').addEventListener('pointerdown',()=>{ui.seen=1;$('#hint').style.opacity=0});
+  await new Promise(r=>V.addEventListener('ready',r,{once:true}));V.shown=k;
+  (async()=>{for(const n of rooms)if(n!==k)try{await V.textureLoader.preloadPanorama('pano/'+S[n].pano+VER)}catch(_){}window.allReady=1})()   // every other room, in the background
+})())}
+async function pano(k){await viewer(S[cur]&&S[cur].pano?cur:k);const c=S[k];MK.clearMarkers();
+  if(V.shown!==k)await V.setPanorama('pano/'+c.pano+VER,{position:{yaw:rad(c.yaw),pitch:0},zoom:10,transition:cur&&S[cur].pano?{speed:600,effect:'fade',rotation:false}:false,showLoader:false});
+  else{V.rotate({yaw:rad(c.yaw),pitch:0});V.zoom(10)}
+  V.shown=k;MK.setMarkers(doors(k))}
+async function go(k,from){
+  if(busy||k===cur||!S[k])return;busy=true;
+  if(S[k].pano){try{await pano(k)}finally{document.body.classList.add('pano');if(el){const o=el;o.classList.remove('on');setTimeout(()=>o.remove(),700);el=null}
+    cur=k;pos={free:true};ui();cone(rad(S[k].yaw));busy=false;history.replaceState(null,'','#'+k)}return}
+  document.body.classList.remove('pano');
+  if(!boot&&k!=='aerial')viewer('dining');
+  const n=make(k);try{await Promise.race([n.firstChild.decode(),new Promise(r=>setTimeout(r,4000))])}catch(_){}
+  const p=fit(k),old=el;stage.append(n);place(n,p);n.getBoundingClientRect();
+  if(old&&from){const fx=pos.x+pos.w*from[0]/100,fy=pos.y+pos.h*from[1]/100,z=1.7;     // move towards the dot
+    old.classList.add('go');old.style.transform=`translate(${fx-(fx-pos.x)*z}px,${fy-(fy-pos.y)*z}px) scale(${z})`}
+  n.classList.add('on');if(old){old.classList.remove('on');old.inert=true;setTimeout(()=>old.remove(),850)}
+  pos=p;el=n;cur=k;ui();setTimeout(()=>busy=false,old?500:0);
+  history.replaceState(null,'','#'+k);
+  for(const [t] of S[k].links||[])if(!S[t].pano)new Image().src='img/'+S[t].img+VER}
+function ui(){const c=S[cur],r=rooms.indexOf(cur);
+  $('#where').textContent=c.where;$('#nav').hidden=r<0;$('#mini').hidden=r<0;$('#facts').hidden=r>=0;
+  $('#sides').hidden=cur!=='building'&&cur!=='rear';$('#rooms').classList.remove('open');$('#bRooms').setAttribute('aria-expanded',false);
+  $('#rooms').hidden=$('#bRooms').hidden=!(c.room||c.box);
+  $('#bBack').hidden=!c.back;if(c.back)$('#bBack').textContent=S[c.back].backLabel;
+  $('#name').textContent=c.name;$('#count').textContent=r<0?'':`${r+1} of ${rooms.length}`;
+  if(r<0){$('#facts dl').innerHTML=c.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('');$('#bGo').textContent=c.cta[1]}
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-current',b.dataset.k===cur));
+  stage.classList.toggle('still',!pos.free);$('#zoom').hidden=!pos.free&&!c.pano;
+  $('#hint').style.opacity=r>=0&&!ui.seen?1:0;
+  const m=document.querySelector('#mini [data-k="'+cur+'"]');if(m){$('#cone').style.left=m.style.left;$('#cone').style.top=m.style.top}}
+for(const k of rooms){const b=document.createElement('button');b.dataset.k=k;b.textContent=S[k].name;b.onclick=()=>go(k);$('#rooms').append(b);
+  const l=S.roof.links.find(l=>l[0]===k);if(l){const m=document.createElement('button');m.dataset.k=k;m.setAttribute('aria-label',S[k].name);m.title=S[k].name;
+    m.style.left=50+(l[1]-50)*(R/.72)+'%';m.style.top=l[2]+'%';m.onclick=()=>go(k);$('#mini div').append(m)}}
+for(const [k,im,nm] of GALLERY){const f=document.createElement('figure');f.innerHTML=`<button><img loading="lazy" src="img/${im}.jpg${VER}" alt=""></button><figcaption>${nm}</figcaption>`;
+  f.firstChild.onclick=()=>{$('#gal').hidden=true;go(k)};$('#gal .g').append(f)}
+document.querySelectorAll('#sides button').forEach(b=>b.onclick=()=>go(b.dataset.k));
+const step=d=>{const r=rooms.indexOf(cur);if(r>=0)go(rooms[(r+d+rooms.length)%rooms.length])};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#bBack').onclick=()=>cur&&go(S[cur].back);$('#bGo').onclick=()=>cur&&go(S[cur].cta[0],S[cur].cta[2]);
+$('#bGal').onclick=()=>{$('#gal').hidden=false;$('#bClose').focus()};$('#bClose').onclick=()=>{$('#gal').hidden=true;$('#bGal').focus()};
+$('#bRooms').onclick=()=>{const o=$('#rooms').classList.toggle('open');$('#bRooms').setAttribute('aria-expanded',o)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#gal').hidden)$('#bClose').click();else if(cur&&S[cur].back)go(S[cur].back)}
+  else if($('#gal').hidden){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
+let d=null;
+stage.addEventListener('pointerdown',e=>{if(!pos.free||e.target.closest('.dot'))return;d={x:e.clientX-pos.x,y:e.clientY-pos.y};stage.setPointerCapture(e.pointerId);stage.classList.add('drag')});
+stage.addEventListener('pointermove',e=>{if(!d)return;pos.x=Math.min(0,Math.max(innerWidth-pos.w,e.clientX-d.x));pos.y=Math.min(0,Math.max(innerHeight-pos.h,e.clientY-d.y));place(el,pos);ui.seen=1;$('#hint').style.opacity=0});
+for(const t of['pointerup','pointercancel'])stage.addEventListener(t,()=>{d=null;stage.classList.remove('drag')});
+function zoomBy(f){if(!cur)return;if(S[cur].pano){V.zoom(Math.max(0,Math.min(100,V.getZoomLevel()+(f>1?15:-15))));return}
+  if(!pos.free)return;const W=innerWidth,H=innerHeight,cx=W/2,cy=H/2,base=fit(cur),q=S[cur].r||R,nw=Math.max(base.w,Math.min(base.w*3,pos.w*f)),k=nw/pos.w;
+  pos.x=Math.min(0,Math.max(W-nw,cx-(cx-pos.x)*k));pos.y=Math.min(0,Math.max(H-nw/q,cy-(cy-pos.y)*k));pos.w=nw;pos.h=nw/q;place(el,pos)}
+$('#zin').onclick=()=>zoomBy(1.35);$('#zout').onclick=()=>zoomBy(1/1.35);
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY<0?1.12:1/1.12)},{passive:false});
+addEventListener('resize',()=>{if(cur&&el){pos=fit(cur);place(el,pos)}});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(S[location.hash.slice(1)]?location.hash.slice(1):'aerial').then(()=>setTimeout(()=>viewer('dining'),600));
+</script>
+</body>
+</html>
