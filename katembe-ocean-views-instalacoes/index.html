@@ -7,7 +7,7 @@
 <title>Katembe Ocean Views · Instalações</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vendor/core.css">
 <link rel="stylesheet" href="vendor/markers.css">
 <style>
@@ -82,7 +82,7 @@ $('#brand').textContent=C.title;$('#note').textContent=C.note;$('#lTour').textCo
 let zmode='zones';
 C.tabs.forEach(t=>{const n=R.filter(r=>r.tab===t.id).length,b=document.createElement('button');b.dataset.f=t.id;b.innerHTML=`<span>${esc(t.label)}</span><small>${n} ${n===1?'espaço':'espaços'} ›</small>`;b.onclick=()=>{tab=t.id;zmode='rooms';ui()};$('#zones').append(b)});
 $('#zback').onclick=()=>{zmode='zones';ui()};
-const img=id=>`img/${id}.jpg`;
+const img=id=>`img/${id}.webp`;
 let cur=byId[location.hash.slice(1)]||R[0], tab=cur.tab, busy=false, auto=false, autoT=0;
 const v=new Viewer({container:'view',panorama:img(cur.id),navbar:false,defaultZoomLvl:15,defaultYaw:cur.startYaw,defaultPitch:0,touchmoveTwoFingers:false,mousewheelCtrlKey:false,loadingTxt:'A abrir',
   plugins:[[MarkersPlugin,{}],[VisibleRangePlugin,{verticalRange:[-1.22,1.3]}]]});

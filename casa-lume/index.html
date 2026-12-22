@@ -7,7 +7,7 @@
 <meta name="description" content="Visita conceptual à Casa Lume, divisão a divisão. Indico Developments.">
 <title>Casa Lume Tour</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vendor/core.css">
 <link rel="stylesheet" href="vendor/markers.css">
 <style>
@@ -73,7 +73,7 @@ import {MarkersPlugin} from './vendor/markers.js';
 import {VisibleRangePlugin} from './vendor/range.js';
 const R=await (await fetch('tour.json')).json(), byId=Object.fromEntries(R.map(r=>[r.id,r]));
 const SIZE={r:[1155,2117],a:[1470,1435]}, $=s=>document.querySelector(s);
-const img=id=>`img/${id}.jpg`;
+const img=id=>`img/${id}.webp`;
 let cur=byId[location.hash.slice(1)]||R[0], tab=cur.floor, busy=false, auto=false, autoT=0;
 const v=new Viewer({container:'view',panorama:img(cur.id),navbar:false,defaultZoomLvl:15,defaultYaw:cur.startYaw,defaultPitch:0,touchmoveTwoFingers:false,mousewheelCtrlKey:false,loadingTxt:'A abrir',
   plugins:[[MarkersPlugin,{}],[VisibleRangePlugin,{verticalRange:[-1.22,1.3]}]]});
@@ -84,7 +84,7 @@ function ui(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===tab));
   const list=R.filter(r=>r.floor===tab); $('#list').innerHTML='';
   list.forEach(r=>{const b=document.createElement('button');b.textContent=r.name;if(r===cur)b.className='on';b.onclick=()=>go(r.id);$('#list').append(b)});
-  const pl=tab==='a'?'a':'r'; $('#map').src=`img/plan-${pl}.jpg`; const[w,h]=SIZE[pl]; $('#mapin').style.aspectRatio=w+'/'+h;
+  const pl=tab==='a'?'a':'r'; $('#map').src=`img/plan-${pl}.webp`; const[w,h]=SIZE[pl]; $('#mapin').style.aspectRatio=w+'/'+h;
   $('#dots').innerHTML=''; R.filter(r=>r.plan===pl).forEach(r=>{const d=document.createElement('button');d.className='d'+(r===cur?' on':'');d.style.left=r.px/w*100+'%';d.style.top=r.py/h*100+'%';d.title=r.name;d.setAttribute('aria-label',r.name);d.onclick=()=>go(r.id);$('#dots').append(d)});
 }
 async function go(id,keep){

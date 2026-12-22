@@ -7,7 +7,7 @@
 <title>Unit 03 walkthrough, Katembe Ocean Views</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--sage:#8d9c89;--deep:#33423a;--cream:#f6f1e7;--line:#ddd4c3;--ink:#2b322d;--soft:#6a7269;--r:20px}
 *{box-sizing:border-box;margin:0}
@@ -103,11 +103,11 @@ body.pano #view{opacity:1;pointer-events:auto}body.pano #stage{opacity:0;pointer
 </div>
 <nav id="rooms" class="card" aria-label="Rooms"><h2>Rooms</h2></nav>
 <div id="facts" class="card"><dl></dl><button class="btn dark" id="bGo"></button></div>
-<div id="mini" class="card"><div><img src="img/roof-s.jpg" alt=""></div></div>
+<div id="mini" class="card"><div><img src="img/roof-s.webp" alt=""></div></div>
 <div id="nav" class="card"><button id="prev" aria-label="Previous room">&#8592;</button><div aria-live="polite"><span id="name"></span><small id="count"></small></div><button id="next" aria-label="Next room">&#8594;</button></div>
 <div id="hint">Drag to look around</div>
 <section id="gal" hidden aria-label="Gallery"><header><h2>Gallery</h2><button class="btn dark" id="bClose">Close</button></header><div class="g"></div></section>
-<script src="scenes.js?v=4"></script>
+<script src="scenes.js?v=5"></script>
 <script>
 const $=s=>document.querySelector(s),stage=$('#stage'),S=SCENES,rooms=Object.keys(S).filter(k=>S[k].room);
 let cur=null,el=null,pos={x:0,y:0,s:1,minX:0,minY:0,w:0,h:0},busy=false;
@@ -168,7 +168,7 @@ function ui(){const c=S[cur],r=rooms.indexOf(cur);
 for(const k of rooms){const b=document.createElement('button');b.dataset.k=k;b.textContent=S[k].name;b.onclick=()=>go(k);$('#rooms').append(b);
   const l=S.roof.links.find(l=>l[0]===k);if(l){const m=document.createElement('button');m.dataset.k=k;m.setAttribute('aria-label',S[k].name);m.title=S[k].name;
     m.style.left=50+(l[1]-50)*(R/.72)+'%';m.style.top=l[2]+'%';m.onclick=()=>go(k);$('#mini div').append(m)}}
-for(const [k,im,nm] of GALLERY){const f=document.createElement('figure');f.innerHTML=`<button><img loading="lazy" src="img/${im}.jpg" alt=""></button><figcaption>${nm}</figcaption>`;
+for(const [k,im,nm] of GALLERY){const f=document.createElement('figure');f.innerHTML=`<button><img loading="lazy" src="img/${im}.webp" alt=""></button><figcaption>${nm}</figcaption>`;
   f.firstChild.onclick=()=>{$('#gal').hidden=true;go(k)};$('#gal .g').append(f)}
 const step=d=>{const r=rooms.indexOf(cur);if(r>=0)go(rooms[(r+d+rooms.length)%rooms.length])};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
