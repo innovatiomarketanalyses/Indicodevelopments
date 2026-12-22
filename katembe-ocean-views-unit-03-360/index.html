@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="vendor/core.css"><link rel="stylesheet" href="vendor/markers.css">
+<link rel="preload" as="image" href="img/aerial.webp?v=6" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/aerial-m.webp?v=6" media="(max-width:760px)" fetchpriority="high">
 <script type="importmap">{"imports":{"three":"./vendor/three.js","@photo-sphere-viewer/core":"./vendor/core.js"}}</script>
 <title>Unit 03 360 tour, Katembe Ocean Views</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--sage:#8d9c89;--deep:#33423a;--cream:#f6f1e7;--line:#ddd4c3;--ink:#2b322d;--soft:#6a7269;--r:20px}
 *{box-sizing:border-box;margin:0}
@@ -30,6 +31,8 @@ body.pano #view{opacity:1;pointer-events:auto}body.pano #stage{opacity:0;pointer
 #zoom button{width:44px;height:44px;font-size:22px;line-height:1}#zoom button:hover{background:var(--deep);color:var(--cream)}
 #stage.drag{cursor:grabbing}#stage.still{cursor:default}
 .scene{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;opacity:0;transition:opacity .7s ease}
+.scene.first{transition:none;background-image:url(data:image/webp;base64,UklGRkoBAABXRUJQVlA4ID4BAABwBwCdASowABsAPwluqFArpqOisA1RcCEJQBgcAWe3tIzIU1ylrBu/kzHCNDrk6WK/TGUXSD+bVn/In+mPdEh0b1bIAAD+sjDh7PtDJpoYfXSrU8/oiqySPYjHPhWw7ZtmJpuBX85p2DS8dX8vcWso/qs8GWyDHiGzdfQhnUqbG8LqbX0aesbqqMx7apDZRtF0gbsKJfsbGT8pfKfZSk5UIraopSTzevB+BFhpBNQAyXsIfjNACYGT5/CEH1WNmFwqWZUO5wCbEG9V8huR+xydDfBTpJTYeRfE4uScqc/HRom+ZCS1UjI1bwkaNYPfNjcCyiJx2xZ2bZZBEJix6lY92JL1dib68QcD5jllbQFEJxOv0rHk5ZsRE7vnrGGNKG8O6Hax0TmQyk3mIElty9LXjHyVl3yzMJTAkBwAAAA=)}
+.scene:not(.plan){background-size:100% 100%}
 .scene.on{opacity:1}
 .scene.go{transition:opacity .7s ease,transform .8s cubic-bezier(.5,0,.3,1)}
 .scene img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
@@ -109,15 +112,15 @@ body.pano #view{opacity:1;pointer-events:auto}body.pano #stage{opacity:0;pointer
 </div>
 <nav id="rooms" class="card" aria-label="Rooms"><h2>Rooms</h2></nav>
 <div id="facts" class="card"><div id="sides"><button data-k="building">Front, ocean</button><button data-k="rear">Back, Maputo</button></div><dl></dl><button class="btn dark" id="bGo"></button></div>
-<div id="mini" class="card"><div><img src="img/roof-s.jpg" alt=""><i id="cone"></i></div></div>
+<div id="mini" class="card"><div><img src="img/roof-s.webp?v=6" alt=""><i id="cone"></i></div></div>
 <div id="nav" class="card"><button id="prev" aria-label="Previous room">&#8592;</button><div aria-live="polite"><span id="name"></span><small id="count"></small></div><button id="next" aria-label="Next room">&#8594;</button></div>
 <div id="hint">Drag to look around</div>
 <section id="gal" hidden aria-label="Gallery"><header><h2>Gallery</h2><button class="btn dark" id="bClose">Close</button></header><div class="g"></div></section>
-<script src="scenes.js?v=5"></script>
+<script src="scenes.js?v=6"></script>
 <script>
 const $=s=>document.querySelector(s),stage=$('#stage'),S=SCENES,rooms=Object.keys(S).filter(k=>S[k].room);
 let cur=null,el=null,pos={x:0,y:0,s:1,minX:0,minY:0,w:0,h:0},busy=false;
-const R=4/3,VER='?v=5',small=()=>innerWidth<=760;
+const R=4/3,VER='?v=6',small=()=>innerWidth<=760;
 function fit(k){                                   // cover for rooms, whole flat for the roof-off view
   const W=innerWidth,H=innerHeight,c=S[k];let w,h,x,y;
   if(c.box){const [x0,x1]=c.box,t=small()?128:16,b=small()?170:16,ah=H-t-b;
@@ -132,41 +135,54 @@ function place(e,p){e.style.width=p.w+'px';e.style.height=p.h+'px';e.style.trans
     x=Math.min(innerWidth-(small()?56:70),Math.max(small()?56:70,x));if(!small()){if(x<250&&y>innerHeight-330)y=innerHeight-330;if(x>innerWidth-330&&y<590)y=Math.min(590,innerHeight-120)}
     b.style.left=x-p.x+'px';b.style.top=y-p.y+'px';
     const sp=b.lastChild,hw=sp.offsetWidth/2,m=8;sp.style.transform=`translateX(calc(-50% + ${Math.max(0,m+hw-x)-Math.max(0,x+hw+m-innerWidth)}px))`})}
+const pic=k=>'img/'+S[k].img+(small()&&S[k].r?'-m':'')+'.webp'+VER,thumb=k=>'img/'+S[k].img+'-t.webp'+VER;
 function make(k){const c=S[k],e=document.createElement('div');e.className='scene'+(c.box?' plan':'');
-  const i=new Image;i.src='img/'+c.img+VER;i.alt=c.alt;i.draggable=false;e.append(i);
+  const i=new Image;i.src=pic(k);i.alt=c.alt;i.draggable=false;e.append(i);
   for(const [to,x,y,label,up] of c.links||[]){const b=document.createElement('button');b.className='dot';b.dataset.x=x;b.dataset.y=y;b.style.left=x+'%';b.style.top=y+'%';
     b.innerHTML='<i></i><span></span>';b.lastChild.textContent=label||S[to].name;if(up)b.lastChild.style.top='-30px';b.onclick=()=>go(to,[x,y]);e.append(b)}
   return e}
 let V=null,MK=null,boot=null;const rad=d=>d*Math.PI/180;
 const doors=k=>S[k].links.map(([to,y,p],i)=>({id:'d'+i,position:{yaw:rad(y),pitch:p},html:`<div class="door"><i></i><span>${S[to].name}</span></div>`,anchor:'center center',data:{to}}));
 function cone(yaw){const c=$('#cone');if(c&&S[cur]&&S[cur].pano)c.style.transform=`rotate(${S[cur].bear+yaw*180/Math.PI}deg)`}
-function viewer(k){return boot||(boot=(async()=>{                 // built early and hidden, so the first door opens at once
-  const [{Viewer},{MarkersPlugin}]=await Promise.all([import('@photo-sphere-viewer/core'),import('./vendor/markers.js')]);const c=S[k];
-  V=new Viewer({container:'view',panorama:'pano/'+c.pano+VER,defaultYaw:rad(c.yaw),navbar:false,defaultZoomLvl:10,minFov:28,maxFov:95,touchmoveTwoFingers:false,mousewheelCtrlKey:false,loadingTxt:'',plugins:[[MarkersPlugin,{}]]});
+const full=new Set,url=(k,lo)=>'pano/'+S[k].pano+(lo?'-s':'')+'.webp'+VER,best=k=>url(k,!full.has(k));
+const css=f=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=f;l.onload=l.onerror=r;document.head.append(l)});
+function viewer(k){return boot||(boot=(async()=>{                 // built early and hidden, with the light picture, so the first door opens at once
+  const [{Viewer},{MarkersPlugin}]=await Promise.all([import('@photo-sphere-viewer/core'),import('./vendor/markers.js'),import('three'),css('vendor/core.css'),css('vendor/markers.css')]);const c=S[k];
+  V=new Viewer({container:'view',panorama:url(k,1),defaultYaw:rad(c.yaw),navbar:false,defaultZoomLvl:10,minFov:28,maxFov:95,touchmoveTwoFingers:false,mousewheelCtrlKey:false,loadingTxt:'',plugins:[[MarkersPlugin,{}]]});
   MK=V.getPlugin(MarkersPlugin);MK.addEventListener('select-marker',e=>go(e.marker.data.to));
   V.addEventListener('position-updated',e=>cone(e.position.yaw));
   $('#view').addEventListener('pointerdown',()=>{ui.seen=1;$('#hint').style.opacity=0});
-  await new Promise(r=>V.addEventListener('ready',r,{once:true}));V.shown=k;
-  (async()=>{for(const n of rooms)if(n!==k)try{await V.textureLoader.preloadPanorama('pano/'+S[n].pano+VER)}catch(_){}window.allReady=1})()   // every other room, in the background
+  await new Promise(r=>V.addEventListener('ready',r,{once:true}));V.shown=k;fill(k)
 })())}
-async function pano(k){await viewer(S[cur]&&S[cur].pano?cur:k);const c=S[k];MK.clearMarkers();
-  if(V.shown!==k)await V.setPanorama('pano/'+c.pano+VER,{position:{yaw:rad(c.yaw),pitch:0},zoom:10,transition:cur&&S[cur].pano?{speed:600,effect:'fade',rotation:false}:false,showLoader:false});
+const load=u=>V.textureLoader.preloadPanorama(u).then(()=>1,()=>0);
+async function fill(k){                                            // light picture of every room first, then the sharp ones, nearest rooms first
+  await Promise.all(rooms.filter(n=>n!==k).map(n=>load(url(n,1))));window.lightReady=1;
+  const tried=new Set;
+  for(;;){const at=S[cur]&&S[cur].pano?cur:k,n=[at,...S[at].links.map(l=>l[0]),...rooms].find(n=>S[n].pano&&!full.has(n)&&!tried.has(n));
+    if(!n)break;tried.add(n);if(await load(url(n))){full.add(n);sharpen()}}
+  window.allReady=1}
+async function sharpen(){const k=cur;if(busy||!V||!S[k]||!S[k].pano||V.shown!==k||V.lo!==k||!full.has(k))return;
+  V.lo=null;try{await V.setPanorama(url(k),{transition:false,showLoader:false})}catch(_){}}
+async function pano(k){await viewer(S[cur]&&S[cur].pano?cur:k);const c=S[k],sharp=full.has(k);MK.clearMarkers();
+  if(V.shown!==k||sharp)await V.setPanorama(best(k),{position:{yaw:rad(c.yaw),pitch:0},zoom:10,transition:cur&&S[cur].pano?{speed:600,effect:'fade',rotation:false}:false,showLoader:false});
   else{V.rotate({yaw:rad(c.yaw),pitch:0});V.zoom(10)}
-  V.shown=k;MK.setMarkers(doors(k))}
+  V.lo=sharp?null:k;V.shown=k;MK.setMarkers(doors(k))}
 async function go(k,from){
   if(busy||k===cur||!S[k])return;busy=true;
-  if(S[k].pano){try{await pano(k)}finally{document.body.classList.add('pano');if(el){const o=el;o.classList.remove('on');setTimeout(()=>o.remove(),700);el=null}
-    cur=k;pos={free:true};ui();cone(rad(S[k].yaw));busy=false;history.replaceState(null,'','#'+k)}return}
+  if(S[k].pano){if(!V||!V.shown)$('#bGo').textContent='Opening…';try{await pano(k)}finally{document.body.classList.add('pano');if(el){const o=el;o.classList.remove('on');setTimeout(()=>o.remove(),700);el=null}
+    cur=k;pos={free:true};ui();cone(rad(S[k].yaw));busy=false;history.replaceState(null,'','#'+k);sharpen()}return}
   document.body.classList.remove('pano');
-  if(!boot&&k!=='aerial')viewer('dining');
-  const n=make(k);try{await Promise.race([n.firstChild.decode(),new Promise(r=>setTimeout(r,4000))])}catch(_){}
+  
+  const n=make(k),first=!el&&k==='aerial'&&!cur;let w=n.firstChild;                       // show the light picture at once, the sharp one lands on top
+  if(first)n.classList.add('first');else if(!S[k].box&&!w.complete){w=new Image;w.src=thumb(k);n.style.backgroundImage=`url("${thumb(k)}")`}
+  if(!first)try{await Promise.race([w.decode(),n.firstChild.decode(),new Promise(r=>setTimeout(r,4000))])}catch(_){}
   const p=fit(k),old=el;stage.append(n);place(n,p);n.getBoundingClientRect();
   if(old&&from){const fx=pos.x+pos.w*from[0]/100,fy=pos.y+pos.h*from[1]/100,z=1.7;     // move towards the dot
     old.classList.add('go');old.style.transform=`translate(${fx-(fx-pos.x)*z}px,${fy-(fy-pos.y)*z}px) scale(${z})`}
   n.classList.add('on');if(old){old.classList.remove('on');old.inert=true;setTimeout(()=>old.remove(),850)}
   pos=p;el=n;cur=k;ui();setTimeout(()=>busy=false,old?500:0);
   history.replaceState(null,'','#'+k);
-  for(const [t] of S[k].links||[])if(!S[t].pano)new Image().src='img/'+S[t].img+VER}
+  for(const [t] of S[k].links||[])if(!S[t].pano)(n.firstChild.complete?Promise.resolve():new Promise(r=>n.firstChild.onload=r)).then(()=>{new Image().src=pic(t)})}
 function ui(){const c=S[cur],r=rooms.indexOf(cur);
   $('#where').textContent=c.where;$('#nav').hidden=r<0;$('#mini').hidden=r<0;$('#facts').hidden=r>=0;
   $('#sides').hidden=cur!=='building'&&cur!=='rear';$('#rooms').classList.remove('open');$('#bRooms').setAttribute('aria-expanded',false);
@@ -181,7 +197,7 @@ function ui(){const c=S[cur],r=rooms.indexOf(cur);
 for(const k of rooms){const b=document.createElement('button');b.dataset.k=k;b.textContent=S[k].name;b.onclick=()=>go(k);$('#rooms').append(b);
   const l=S.roof.links.find(l=>l[0]===k);if(l){const m=document.createElement('button');m.dataset.k=k;m.setAttribute('aria-label',S[k].name);m.title=S[k].name;
     m.style.left=50+(l[1]-50)*(R/.72)+'%';m.style.top=l[2]+'%';m.onclick=()=>go(k);$('#mini div').append(m)}}
-for(const [k,im,nm] of GALLERY){const f=document.createElement('figure');f.innerHTML=`<button><img loading="lazy" src="img/${im}.jpg${VER}" alt=""></button><figcaption>${nm}</figcaption>`;
+for(const [k,im,nm] of GALLERY){const f=document.createElement('figure');f.innerHTML=`<button><img loading="lazy" src="img/${im}-t.webp${VER}" alt=""></button><figcaption>${nm}</figcaption>`;
   f.firstChild.onclick=()=>{$('#gal').hidden=true;go(k)};$('#gal .g').append(f)}
 document.querySelectorAll('#sides button').forEach(b=>b.onclick=()=>go(b.dataset.k));
 const step=d=>{const r=rooms.indexOf(cur);if(r>=0)go(rooms[(r+d+rooms.length)%rooms.length])};
@@ -202,7 +218,9 @@ $('#zin').onclick=()=>zoomBy(1.35);$('#zout').onclick=()=>zoomBy(1/1.35);
 stage.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY<0?1.12:1/1.12)},{passive:false});
 addEventListener('resize',()=>{if(cur&&el){pos=fit(cur);place(el,pos)}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-go(S[location.hash.slice(1)]?location.hash.slice(1):'aerial').then(()=>setTimeout(()=>viewer('dining'),600));
+go(S[location.hash.slice(1)]?location.hash.slice(1):'aerial').then(()=>{const i=el&&el.firstChild,run=()=>viewer('dining');       // the 360 part starts after the first picture
+  if(!i||i.complete)run();else{i.onload=run;setTimeout(run,3000)}});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
