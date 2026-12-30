@@ -2,12 +2,12 @@
 const unit=[['Bedrooms','3'],['Bathrooms','2'],['Inside','110.2 m²'],['Covered patio','22.8 m²']];
 const inUnit='Unit 03, three bedrooms';
 const SCENES={
- aerial:{name:'Location',backLabel:'Location',where:'Katembe, Maputo bay',img:'aerial',alt:'Aerial view of the building on its plot, with the beach and Maputo bay behind',r:16/9,zoom:1,at:[.5,.5],
-  facts:[['Where','Katembe, Maputo'],['View','Maputo bay']],cta:['building','Fly to the building',[50,60]],links:[['building',50,60,'Ocean Views']]},
- building:{name:'Front view',backLabel:'Exit to building',where:'Front, facing the beach and the ocean',img:'building',alt:'Front of the building, with the Ocean Views sign facing the beach',r:16/9,zoom:1,at:[.47,.45],atS:[.29,.45],back:'aerial',
-  facts:unit,cta:['dining','Enter Unit 03',[54,41]],links:[['dining',54,41,'Unit 03']]},
- rear:{name:'Back view',backLabel:'Back view',where:'Back, looking towards Maputo',img:'rear',alt:'Back of the building, with the beach, the bay and Maputo behind',r:16/9,zoom:1,at:[.5,.45],back:'aerial',
-  facts:unit,cta:['building','See the front',[47,42]],links:[['building',47,42,'Front view']]},
+ aerial:{name:'Location',backLabel:'Location',where:'Katembe, Maputo bay',img:'aerial',alt:'Aerial view of the building on its plot, with the road, the sand track and the neighbouring houses',r:16/9,zoom:1,at:[.42,.4],
+  facts:[['Where','Katembe, Maputo'],['View','Maputo bay']],cta:['building','Fly to the building',[42,37]],links:[['building',42,37,'Ocean Views']]},
+ building:{name:'Front view',backLabel:'Exit to building',where:'Front, facing the beach and the ocean',img:'building',alt:'Front of the building, with the Ocean Views sign facing the beach',r:16/9,zoom:1,at:[.47,.45],atS:[.4,.45],back:'aerial',
+  facts:unit,cta:['dining','Enter Unit 03',[47.7,45]],links:[['dining',47.7,45,'Unit 03']]},
+ rear:{name:'Back view',backLabel:'Back view',where:'Back, looking towards Maputo',img:'rear',alt:'Back of the building, with the beach, the bay and Maputo behind',r:16/9,zoom:1,at:[.45,.8],zoomS:1.5,atS:[.46,.9],back:'aerial',
+  facts:unit,cta:['building','See the front',[46,62]],links:[['building',46,62,'Front view']]},
  roof:{name:'Floor plan',backLabel:'Floor plan',where:inUnit,img:'roof',alt:'Unit 03 seen from above without its roof',box:[.25,.75],back:'building',
   facts:unit,cta:['dining','Enter the apartment',[62,50]],
   links:[['patio',45,9,'Patio'],['living',61,31,'Living'],['dining',62,47.5,'Entrance'],['kitchen',40.5,54.5,'Kitchen'],['main',47,33,'Main bedroom'],['closet',33,32,'Closet'],['bath1',33,18,'Bathroom 1'],['hall',47.5,66,'Hall','up'],['bed2',36,72,'Bedroom 2'],['bath2',48.6,86,'Bathroom 2'],['bed3',61,72,'Bedroom 3']]},

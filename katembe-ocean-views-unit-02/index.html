@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="preload" as="image" href="img/building.webp?v=63b0ec4a" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/building-m.webp?v=63b0ec4a" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/building.webp?v=c04fd558" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/building-m.webp?v=c04fd558" media="(max-width:760px)" fetchpriority="high">
 
 <link rel="icon" href="data:,">
 <meta name="description" content="Two bedroom apartment facing the ocean. Walk through every room.">
@@ -41,7 +41,7 @@ body.pano #view{opacity:1;pointer-events:auto}body.pano #stage{opacity:0;pointer
 #zoom button{width:44px;height:44px;font-size:22px;line-height:1}#zoom button:hover{background:var(--deep);color:var(--cream)}
 #stage.drag{cursor:grabbing}#stage.still{cursor:default}
 .scene{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;opacity:0;transition:opacity .7s ease}
-.scene.first{transition:none;background-image:url(data:image/webp;base64,UklGRmYBAABXRUJQVlA4IFoBAADwBwCdASooABcAPu1qrVCppaQiqqgBMB2JQBZ2eyhrBJxnVyMsDSptBhWjS+S0ZZFz/CvFfkUA+qLDk7vOmadXT55JI5DBGAAA/ntKrzGE/+84Q31Iy2YEcTDNsMjXVp3MSxvo3FByo36qmjGiHW1m5WrxGgi3K8UZ3+HyzvT9lMrMWLkPIF16WNdzHl9m8G57qBBiRBGVObeVN56FrS7J7z9lOCbi1Ydgqb2Df/TNmlpLDYpmUQs3pibC/Rk3zzIHL4xL6jYJjmSaFuPrsVsFmSJlFrVf3A754tzIJUzpZyq35nX8NaGuDSBTr/mKx2XHAW7LkE6a4gz+eFd3Oc2wHKuxdMcGbfFysRXH/Ql3FTKcSpi/GxuupDn8fTpNlI9P78mR572iH/Lctxq7Vad9nlMK24haAc3QLPHEcP+AuF3ETVTQArsEV32R40Xwxe8LZlGLcMkM2MAA)}
+.scene.first{transition:none;background-image:url(data:image/webp;base64,UklGRmABAABXRUJQVlA4IFQBAACQBwCdASooABcAPu1oq1CppaOiqqgBMB2JQBb9cEX/2ahFtcFNNO0cHG8Th+cfzcaYYQTOIJky+qo4ZlP2lTyJngslUIAA/Ze2ElXgYhuBpHJIwsn/MWkpDghgEi7lRYWN4hpEr/MVTbL4WOqNE2qo433yEHhWnpb1AUbsvN6HGUOie9FbHyCl93rRr5vE9P6yZP+U6ClQM/AT8yhBlSIfPc1QeTqyZIeDGmPZS8IC4lIffMpD0J6I+7T/pf970kAH1bL2VB/lMZjGmww+P7KkC2eFjVcn2cuoGHjyUCmQFHCubxXNn1yP0r5uulxzxDORvyo/nJfH/nkier+wK/nLhresLYVNeoqBOHtcb9Tt9WKBoRVu1rJ9gUkNCLCDvukBTOylFAxn2uyktjEinuR5V4fvxEP5vtpIVbotmr3AkrMJbQFhp99fpUlCJAqN4G/VAAAA)}
 .scene:not(.plan){background-size:100% 100%}
 .scene.on{opacity:1}
 .scene.go{transition:opacity .7s ease,transform .8s cubic-bezier(.5,0,.3,1)}
@@ -123,11 +123,11 @@ body.pano #view{opacity:1;pointer-events:auto}body.pano #stage{opacity:0;pointer
 </div>
 <nav id="rooms" class="card" aria-label="Rooms"><h2>Rooms</h2></nav>
 <div id="facts" class="card"><div id="sides"></div><dl></dl><button class="btn dark" id="bGo"></button></div>
-<div id="mini" class="card"><div><img src="img/roof-s.webp?v=63b0ec4a" alt=""><i id="cone"></i></div></div>
+<div id="mini" class="card"><div><img src="img/roof-s.webp?v=c04fd558" alt=""><i id="cone"></i></div></div>
 <div id="nav" class="card"><button id="prev" aria-label="Previous room">&#8592;</button><div aria-live="polite"><span id="name"></span><small id="count"></small></div><button id="next" aria-label="Next room">&#8594;</button></div>
 <div id="hint">Drag to look around</div>
 <section id="gal" hidden aria-label="Gallery"><header><h2>Gallery</h2><button class="btn dark" id="bClose">Close</button></header><div class="g"></div></section>
-<script src="scenes.js?v=63b0ec4a"></script>
+<script src="scenes.js?v=c04fd558"></script>
 <script>
 const $=s=>document.querySelector(s),stage=$('#stage'),S=SCENES,rooms=Object.keys(S).filter(k=>S[k].room);
 let cur=null,el=null,pos={x:0,y:0,w:0,h:0},busy=false,want=null;
@@ -138,7 +138,7 @@ function fit(k){                                   // cover for rooms, whole fla
   if(c.box){const [x0,x1]=c.box,t=small()?128:16,b=small()?170:16,ah=H-t-b;
     h=Math.min(ah,W*.96/((x1-x0)*c.r));w=h*c.r;x=W/2-w*(x0+x1)/2;y=t+(ah-h)/2;
     return{x,y,w,h,free:false}}
-  const z=c.zoom||1.06,q=c.r;w=Math.max(W,H*q)*z;h=w/q;const f=small()&&c.atS||c.at||[.5,.5];
+  const z=small()&&c.zoomS||c.zoom||1.06,q=c.r;w=Math.max(W,H*q)*z;h=w/q;const f=small()&&c.atS||c.at||[.5,.5];
   x=Math.min(0,Math.max(W-w,W/2-w*f[0]));y=Math.min(0,Math.max(H-h,H/2-h*f[1]));
   return{x,y,w,h,free:true}}
 function place(e,p){e.style.width=p.w+'px';e.style.height=p.h+'px';e.style.transform=`translate(${p.x}px,${p.y}px)`;
